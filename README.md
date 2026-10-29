@@ -48,9 +48,20 @@ A static site served by GitHub Pages at prayersealed.org. Every push to
 
 ## Status
 
-Prayer Sealed Ministries, Inc. has applied for recognition of exemption
-under Section 501(c)(3) of the Internal Revenue Code. Deductibility of
-contributions is subject to IRS recognition.
+Prayer Sealed Ministries, Inc. is recognized by the IRS as a 501(c)(3)
+public charity, exempt from federal income tax. Contributions are tax
+deductible to the extent allowed by law.
+
+- **EIN:** 43-2201329
+- **Exemption effective date:** September 25, 2026
+- **IRS determination letter date:** October 16, 2026
+- **Public charity classification:** Section 170(b)(1)(A)(vi)
+
+These details are recorded in the IRS determination letter dated October 16,
+2026. Visitors can find the status summary on
+[the support page](https://prayersealed.org/support.html#tax-status) and search
+[IRS tax-exempt organization records](https://www.irs.gov/charities-non-profits/tax-exempt-organization-search)
+using the ministry's EIN. The website is not currently soliciting public donations.
 
 ## Contact
 

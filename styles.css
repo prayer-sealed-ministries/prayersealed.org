@@ -127,10 +127,14 @@
 
   /* ---- give ---- */
   .give{padding:4.5rem 0;background:var(--night-2)}
-  .pending{
+  .tax-status{
     max-width:var(--measure);font-size:.95rem;color:var(--muted);
     border-left:2px solid var(--gilt-dim);padding-left:1.1rem;margin:1.75rem 0 0;
   }
+  .tax-status h2, .tax-status dt{color:var(--parchment)}
+  .tax-status dl{margin:1rem 0}
+  .tax-status dt{font-weight:700}
+  .tax-status dd{margin:0 0 .75rem}
 
   /* ---- contact / footer ---- */
   .contact{padding:4.5rem 0 1rem}
