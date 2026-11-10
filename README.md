@@ -65,4 +65,4 @@ using the ministry's EIN. The website is not currently soliciting public donatio
 
 ## Contact
 
-systemslibrarian@gmail.com
+support@prayersealed.org
