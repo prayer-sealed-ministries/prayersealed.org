@@ -206,3 +206,59 @@ p,a{overflow-wrap:anywhere}
  .app{padding:1rem}
  .apps,.about,.give{padding:1.75rem 0}
 }
+
+/* Giving links and the Stripe donation page. */
+.site-nav .nav-donate{
+  color:var(--night);background:var(--gilt);border:1px solid var(--gilt);
+  font-weight:500;
+}
+.site-nav .nav-donate:hover,.site-nav .nav-donate[aria-current="page"]{
+  color:var(--night);background:var(--parchment);border-color:var(--parchment);
+}
+.hero-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.5rem;
+}
+.button{
+  display:inline-flex;align-items:center;justify-content:center;max-width:100%;
+  min-height:48px;padding:.7rem 1.2rem;border:1px solid var(--gilt);
+  border-radius:6px;font-family:"Public Sans",system-ui,sans-serif;
+  font-size:.95rem;line-height:1.4;text-align:center;
+}
+.button-primary{background:var(--gilt);color:var(--night);font-weight:500}
+.button-primary:hover{
+  background:var(--parchment);border-color:var(--parchment);color:var(--night);
+}
+.button-secondary:hover{background:var(--night-2)}
+.button:focus-visible,.site-nav .nav-donate:focus-visible{
+  outline:2px solid var(--parchment);outline-offset:4px;
+}
+.donation-note{
+  color:var(--muted);font-family:"Public Sans",system-ui,sans-serif;
+  font-size:.875rem;line-height:1.6;
+}
+.hero .donation-note{margin:1rem auto 0}
+.donation-panel{
+  margin:1.5rem 0 2.5rem;padding:clamp(1.25rem,4vw,2rem);
+  border:1px solid var(--gilt-dim);border-radius:12px;background:var(--night);
+  scroll-margin-top:1.5rem;
+}
+.donation-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,15rem);
+  align-items:center;gap:2rem;
+}
+.donation-copy{min-width:0}
+.donation-panel h2{font-size:clamp(1.5rem,3vw,1.85rem);line-height:1.25}
+.donation-copy .donation-note{margin:1rem 0 0}
+.donation-qr{width:100%;max-width:15rem;margin:0;justify-self:center;text-align:center}
+.donation-qr>a{display:block;padding:0;border:0;border-radius:14px}
+.donation-qr img{display:block;width:100%;max-width:100%;height:auto;border-radius:14px}
+.donation-qr figcaption{
+  margin-top:.75rem;color:var(--muted);font-family:"Public Sans",system-ui,sans-serif;
+  font-size:.8125rem;line-height:1.5;
+}
+.donation-qr figcaption a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:40rem){
+  .hero-actions{flex-direction:column;max-width:22rem;margin:1.5rem auto 0}
+  .donation-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .donation-copy .button{width:100%}
+}

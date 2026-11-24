@@ -38,13 +38,27 @@ A static site served by GitHub Pages at prayersealed.org. Every push to
     index.html                    concise ministry home page
     apps.html                     app descriptions and links
     about.html                    ministry purpose and board
-    support.html                  support and exemption status
+    support.html                  voluntary gifts and exemption status
+    assets/donation-qr.png         downloadable Stripe donation QR code
     styles.css, navigation.js     responsive layout and mobile menu
     favicon.ico, icon-*.png       browser and bookmark icons (the Prayer Sealed app icon)
     apple-touch-icon.png          icon for iPhone/iPad bookmarks and home screens
     site.webmanifest              name and icons for "Add to Home Screen"
     CNAME                         custom domain record (the live domain is set in Settings → Pages)
     .github/workflows/pages.yml   publishes the site
+
+## Donations
+
+Visitors can make a voluntary, one-time gift in an amount they choose from
+[the support page](https://prayersealed.org/support.html#donate). The donation
+button opens the [Stripe-hosted payment page](https://buy.stripe.com/fZuaEXakpbSe9Q9686grS00).
+Gifts help fund Christian prayer, Scripture, and journaling app development,
+hosting, developer program fees, security reviews, and ongoing maintenance.
+
+The same payment link is encoded in `assets/donation-qr.png`, which visitors
+can scan or download from the support page. Payment details are entered on
+Stripe; this static site does not embed a payment form or load payment-processing
+JavaScript.
 
 ## Status
 
@@ -61,7 +75,7 @@ These details are recorded in the IRS determination letter dated October 16,
 2026. Visitors can find the status summary on
 [the support page](https://prayersealed.org/support.html#tax-status) and search
 [IRS tax-exempt organization records](https://www.irs.gov/charities-non-profits/tax-exempt-organization-search)
-using the ministry's EIN. The website is not currently soliciting public donations.
+using the ministry's EIN.
 
 ## Contact
 
