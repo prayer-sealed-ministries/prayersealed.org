@@ -262,3 +262,15 @@ p,a{overflow-wrap:anywhere}
   .donation-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .donation-copy .button{width:100%}
 }
+
+/* Florida charitable solicitation notice beside the donation controls. */
+.florida-disclosure{
+  max-width:42rem;margin:1rem 0 0;padding:1rem;
+  border:1px solid var(--gilt-dim);border-radius:8px;
+  color:var(--parchment);background:var(--night-2);
+  font:400 .9375rem/1.55 "Public Sans",system-ui,sans-serif;
+  text-align:left;overflow-wrap:anywhere;
+}
+.hero .florida-disclosure{margin-inline:auto}
+.florida-disclosure p,.give .florida-disclosure p{max-width:none;margin:0}
+.florida-disclosure p+p,.give .florida-disclosure p+p{margin-top:.55rem}
