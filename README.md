@@ -38,7 +38,7 @@ A static site served by GitHub Pages at prayersealed.org. Every push to
     index.html                    concise ministry home page
     apps.html                     app descriptions and links
     about.html                    ministry purpose and board
-    support.html                  voluntary gifts and exemption status
+    support.html                  monthly and one-time gifts, exemption status
     assets/donation-qr.png         downloadable Stripe donation QR code
     styles.css, navigation.js     responsive layout and mobile menu
     favicon.ico, icon-*.png       browser and bookmark icons (the Prayer Sealed app icon)
@@ -49,13 +49,23 @@ A static site served by GitHub Pages at prayersealed.org. Every push to
 
 ## Donations
 
-Visitors can make a voluntary, one-time gift in an amount they choose from
-[the support page](https://prayersealed.org/support.html#donate). The donation
-button opens the [Stripe-hosted payment page](https://buy.stripe.com/fZuaEXakpbSe9Q9686grS00).
+Visitors can give monthly or once from
+[the support page](https://prayersealed.org/support.html#donate). The Donate
+button on the home page and the Prayer Sealed app both open that `#donate`
+address, so keep it working.
+
+- **Monthly:** [$5](https://donate.stripe.com/9B6fZhdwBbSefat542grS01),
+  [$10](https://donate.stripe.com/14A3cv9gl3lIaUdaomgrS02), or
+  [$25](https://donate.stripe.com/5kQ28r8chbSe0fz0NMgrS03) a month, charged
+  until the donor cancels. Donors change or cancel a monthly gift in the
+  [Stripe customer portal](https://billing.stripe.com/p/login/fZuaEXakpbSe9Q9686grS00).
+- **Once:** an amount the donor chooses, on the
+  [Stripe-hosted payment page](https://buy.stripe.com/fZuaEXakpbSe9Q9686grS00).
+
 Gifts help fund Christian prayer, Scripture, and journaling app development,
 hosting, developer program fees, security reviews, and ongoing maintenance.
 
-The same payment link is encoded in `assets/donation-qr.png`, which visitors
+The one-time payment link is encoded in `assets/donation-qr.png`, which visitors
 can scan or download from the support page. Payment details are entered on
 Stripe; this static site does not embed a payment form or load payment-processing
 JavaScript.
