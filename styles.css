@@ -161,10 +161,10 @@
 
 /* Shared navigation and compact page layout. */
 [hidden]{display:none!important}
-.skip{position:absolute;left:1rem;top:-5rem;z-index:5;background:var(--night);padding:.75rem}
-.skip:focus{top:1rem}
+.skip{position:absolute;left:1rem;top:0;transform:translateY(-120%);z-index:5;background:var(--night);padding:.75rem}
+.skip:focus{top:1rem;transform:none}
 .site-header{border-bottom:1px solid var(--rule)}
-.header-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
 .brand{border:0;color:var(--parchment);line-height:1.3;font-size:1.1rem}
 .brand small{display:block;color:var(--muted);font-size:.8rem;margin-top:.25rem}
 .site-nav{display:flex;gap:.5rem;flex-wrap:wrap;padding-bottom:1rem;font-family:"Public Sans",system-ui,sans-serif;font-size:.9rem}
@@ -181,19 +181,19 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gilt);outline
 .home-link{display:block;border:1px solid var(--rule);border-radius:8px;padding:1.1rem;background:var(--night-2)}
 .home-link strong{display:block;font-size:1.25rem}
 .home-link span{display:block;color:var(--parchment);font-size:1rem;line-height:1.5;margin-top:.35rem}
-.page-title{font-size:2.1rem;line-height:1.2;margin:0 0 1.5rem}
+.page-title{font-size:min(2.1rem,17vw);line-height:1.2;margin:0 0 1.5rem}
 .apps,.about,.give{padding:2.5rem 0}
 .apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start}
 .app{padding:1.25rem;border:1px solid var(--rule);border-radius:8px;min-width:0}
 .app h2{font-size:1.5rem;line-height:1.4}
-.soon{margin:.5rem 0;display:table;font-size:.75rem}
+.soon{margin:.5rem 0;display:table;max-width:100%;overflow-wrap:anywhere;font-size:.75rem}
 .more summary{padding:.6rem 0;min-height:44px}
 .contact{padding:1.5rem 0 .5rem}
 footer{border-top:1px solid var(--rule);padding:1.5rem 0 2rem}
 footer a{display:inline-block;min-height:44px;padding-top:.5rem}
-p,a{overflow-wrap:anywhere}
+p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 @media(max-width:40rem){
- .wrap{padding:0 1rem}
+ .wrap{padding:0 min(1rem,5vw)}
  .js .menu-toggle{display:inline-flex}
  .js .site-nav:not(.is-open){display:none}
  .site-nav{flex-direction:column;gap:.25rem}
@@ -220,7 +220,7 @@ p,a{overflow-wrap:anywhere}
 }
 .button{
   display:inline-flex;align-items:center;justify-content:center;max-width:100%;
-  min-height:48px;padding:.7rem 1.2rem;border:1px solid var(--gilt);
+  min-height:48px;padding:.7rem min(1.2rem,5vw);border:1px solid var(--gilt);
   border-radius:6px;font-family:"Public Sans",system-ui,sans-serif;
   font-size:.95rem;line-height:1.4;text-align:center;
 }
@@ -238,18 +238,25 @@ p,a{overflow-wrap:anywhere}
 }
 .hero .donation-note{margin:1rem auto 0}
 .donation-panel{
-  margin:1.5rem 0 2.5rem;padding:clamp(1.25rem,4vw,2rem);
+  margin:1.5rem 0 2.5rem;padding:min(clamp(1.25rem,4vw,2rem),6vw);
   border:1px solid var(--gilt-dim);border-radius:12px;background:var(--night);
   scroll-margin-top:1.5rem;
 }
 .donation-layout{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,15rem);
-  align-items:center;gap:2rem;
+  display:flex;flex-wrap:wrap;align-items:center;gap:2rem;
 }
-.donation-copy{min-width:0}
+.donation-copy{flex:1 1 15rem;min-width:0}
 .donation-panel h2{font-size:clamp(1.5rem,3vw,1.85rem);line-height:1.25}
+.donation-panel h3{font-size:1.25rem;line-height:1.3;margin:1.5rem 0 .75rem}
+.donation-panel .donation-copy h3{margin-top:0}
 .donation-copy .donation-note{margin:1rem 0 0}
-.donation-qr{width:100%;max-width:15rem;margin:0;justify-self:center;text-align:center}
+.monthly-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.monthly-actions .button{flex:1 1 11rem}
+.donation-panel .monthly-terms{margin:1rem 0 0}
+.donation-panel .monthly-manage{margin:0 0 1.75rem}
+.monthly-manage a{display:inline-block;padding-top:.5rem}
+.donation-panel .donation-tax{max-width:42rem;margin:1rem 0 0;font-size:.95rem}
+.donation-qr{flex:0 1 15rem;min-width:0;max-width:100%;margin:0 auto;text-align:center}
 .donation-qr>a{display:block;padding:0;border:0;border-radius:14px}
 .donation-qr img{display:block;width:100%;max-width:100%;height:auto;border-radius:14px}
 .donation-qr figcaption{
@@ -259,13 +266,15 @@ p,a{overflow-wrap:anywhere}
 .donation-qr figcaption a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:40rem){
   .hero-actions{flex-direction:column;max-width:22rem;margin:1.5rem auto 0}
-  .donation-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .donation-layout{flex-direction:column;align-items:stretch;gap:1.5rem}
+  .donation-copy,.donation-qr{flex:none}
+  .donation-qr{width:100%;max-width:15rem}
   .donation-copy .button{width:100%}
 }
 
 /* Florida charitable solicitation notice beside the donation controls. */
 .florida-disclosure{
-  max-width:42rem;margin:1rem 0 0;padding:1rem;
+  max-width:42rem;margin:1rem 0 0;padding:min(1rem,4vw);
   border:1px solid var(--gilt-dim);border-radius:8px;
   color:var(--parchment);background:var(--night-2);
   font:400 .9375rem/1.55 "Public Sans",system-ui,sans-serif;
