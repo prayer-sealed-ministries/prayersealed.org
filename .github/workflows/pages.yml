@@ -29,6 +29,16 @@ jobs:
           persist-credentials: false
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Stamp a content hash onto the stylesheet and script links
+        # HTML and CSS ship together and cache SEPARATELY. On 2026-12-30 one
+        # deploy removed .home-links from the markup and moved the rule that
+        # centres the Florida disclosure onto a different selector; a browser
+        # holding the previous styles.css matched neither and rendered the box
+        # 128px out of place. Stamping here -- not only in a local run --
+        # means a stale pairing cannot be deployed even if someone forgets.
+        run: |
+          python3 tool/stamp-assets.py
+          python3 tool/stamp-assets.py --check
       - name: Upload the static site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

@@ -4,7 +4,7 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
 }
 const button = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#site-navigation');
-const mobile = window.matchMedia('(max-width: 40rem)');
+const mobile = window.matchMedia('(max-width: 44rem)');
 function closeMenu(returnFocus = false) {
   nav.classList.remove('is-open');
   button.setAttribute('aria-expanded', 'false');
