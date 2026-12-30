@@ -208,13 +208,6 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 }
 
 /* Giving links and the Stripe donation page. */
-.site-nav .nav-donate{
-  color:var(--night);background:var(--gilt);border:1px solid var(--gilt);
-  font-weight:500;
-}
-.site-nav .nav-donate:hover,.site-nav .nav-donate[aria-current="page"]{
-  color:var(--night);background:var(--parchment);border-color:var(--parchment);
-}
 .hero-actions{
   display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.5rem;
 }
@@ -229,7 +222,7 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
   background:var(--parchment);border-color:var(--parchment);color:var(--night);
 }
 .button-secondary:hover{background:var(--night-2)}
-.button:focus-visible,.site-nav .nav-donate:focus-visible{
+.button:focus-visible{
   outline:2px solid var(--parchment);outline-offset:4px;
 }
 .donation-note{
@@ -302,3 +295,21 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 }
 .announce-link{margin:0}
 .announce-link a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Contact details on the About page. Reuses the pre-existing .contact block
+   above, plus .donation-note for the small muted lines and .button /
+   .button-secondary for the copy control. No new breakpoint. */
+.contact{scroll-margin-top:1.5rem}
+.contact-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;
+  max-width:var(--measure);margin:0 0 .35rem;
+}
+.contact-email{
+  font-family:"Public Sans",system-ui,sans-serif;color:var(--parchment);
+  overflow-wrap:anywhere;
+}
+.contact-email:focus-visible{outline:2px solid var(--gilt);outline-offset:3px;border-radius:2px}
+/* <a class="button"> takes its colour from the a{} rule; a real <button> needs it stated. */
+button.button{background:transparent;color:var(--gilt);cursor:pointer}
+.contact .contact-copy-status{min-height:1.6em;margin:0 0 .35rem}
+.contact-mail a{display:inline-flex;align-items:center;min-height:44px}
