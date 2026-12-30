@@ -275,6 +275,9 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
   text-align:left;overflow-wrap:anywhere;
 }
 .hero .florida-disclosure{margin-inline:auto}
+/* On the home page the disclosure now sits below the three cards, outside
+   .hero, so it needs its own centring and a little air above it. */
+.home-links+.florida-disclosure{margin:2rem auto 0}
 .florida-disclosure p,.give .florida-disclosure p{max-width:none;margin:0}
 .florida-disclosure p+p,.give .florida-disclosure p+p{margin-top:.55rem}
 
