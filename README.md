@@ -51,7 +51,7 @@ A static site served by GitHub Pages at prayersealed.org. Every push to
 
 Visitors can give monthly or once from
 [the support page](https://prayersealed.org/support.html#donate). The Donate
-button on the home page and the Prayer Sealed app both open that `#donate`
+link in the site menu and the Prayer Sealed app both open that `#donate`
 address, so keep it working.
 
 - **Monthly:** [$5](https://donate.stripe.com/9B6fZhdwBbSefat542grS01),
