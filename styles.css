@@ -283,3 +283,17 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 .hero .florida-disclosure{margin-inline:auto}
 .florida-disclosure p,.give .florida-disclosure p{max-width:none;margin:0}
 .florida-disclosure p+p,.give .florida-disclosure p+p{margin-top:.55rem}
+
+/* Pre-launch announcement on the home page. */
+.announce{
+  max-width:42rem;margin:0 auto 2.5rem;padding:min(1.5rem,6vw);
+  border:1px solid var(--rule);border-radius:8px;background:var(--night-2);
+}
+.announce h2{font-size:1.35rem;line-height:1.3;margin:0 0 1rem;font-weight:700}
+.announce p{margin:0 0 1.15rem;max-width:none}
+.announce-note{
+  color:var(--muted);font-family:"Public Sans",system-ui,sans-serif;
+  font-size:.875rem;line-height:1.6;
+}
+.announce-link{margin:0}
+.announce-link a{display:inline-flex;align-items:center;min-height:44px}
