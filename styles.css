@@ -177,10 +177,6 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gilt);outline
 .hero{padding:3rem 0 2.5rem}
 .seal{width:64px;height:64px;margin-bottom:1.5rem}
 .stand{margin-top:1.75rem}
-.home-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding-bottom:2.5rem}
-.home-link{display:block;border:1px solid var(--rule);border-radius:8px;padding:1.1rem;background:var(--night-2)}
-.home-link strong{display:block;font-size:1.25rem}
-.home-link span{display:block;color:var(--parchment);font-size:1rem;line-height:1.5;margin-top:.35rem}
 .page-title{font-size:min(2.1rem,17vw);line-height:1.2;margin:0 0 1.5rem}
 .apps,.about,.give{padding:2.5rem 0}
 .apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start}
@@ -202,8 +198,7 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
  .hero{padding:2rem 0}
  .verse{font-size:1.85rem}
  .stand{font-size:1.0625rem}
- .home-links,.apps-grid{grid-template-columns:1fr}
- .home-links{gap:.65rem}
+ .apps-grid{grid-template-columns:1fr}
  .app{padding:1rem}
  .apps,.about,.give{padding:1.75rem 0}
 }
@@ -277,7 +272,10 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 .hero .florida-disclosure{margin-inline:auto}
 /* On the home page the disclosure now sits below the three cards, outside
    .hero, so it needs its own centring and a little air above it. */
-.home-links+.florida-disclosure{margin:2rem auto 0}
+/* The disclosure now follows the hero directly. Centred, and the hero's own
+   bottom padding plus this margin keep comfortable space above it so the
+   donation buttons stand on their own. */
+.hero+.florida-disclosure{margin:0 auto 2.5rem}
 .florida-disclosure p,.give .florida-disclosure p{max-width:none;margin:0}
 .florida-disclosure p+p,.give .florida-disclosure p+p{margin-top:.55rem}
 
@@ -299,6 +297,11 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 }
 .announce-link{margin:0}
 .announce-link a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Small text link under the verse, same treatment as the announcement's
+   "Learn about our apps". */
+.hero-link{margin:1.75rem 0 0}
+.hero-link a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Contact details on the About page. Reuses the pre-existing .contact block
    above, plus .donation-note for the small muted lines and .button /
