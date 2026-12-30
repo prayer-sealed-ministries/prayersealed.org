@@ -49,12 +49,10 @@
     </aside>
   </section>
   <!-- PRE-LAUNCH ANNOUNCEMENT · START
-       Launch day: delete everything between this marker and PRE-LAUNCH
-       ANNOUNCEMENT · END, and paste in the "Now available" block from the
-       LAUNCH DAY DRAFT comment that follows the END marker. The draft needs
-       the two real store URLs pasted into its placeholders; branch
-       `launch-day` (PR #10) carries those URLs and the matching apps.html and
-       meta-description changes. Remove this comment pair along with the block.
+       Launch day: this whole block is replaced. Branch `launch-day` (PR #10)
+       carries the "Now available" replacement, the store links, and the
+       matching apps.html and meta-description changes. Remove this comment
+       pair along with the block.
   -->
   <section class="announce" aria-labelledby="announce-title">
     <h2 id="announce-title">Prayer Sealed is almost here</h2>
@@ -70,36 +68,6 @@
     <p class="announce-link"><a href="/apps.html">Learn about our apps</a></p>
   </section>
   <!-- PRE-LAUNCH ANNOUNCEMENT · END -->
-  <!-- LAUNCH DAY DRAFT · NOT PUBLISHED. This is the replacement block. It is
-       held in a comment, not a file, because .github/workflows/pages.yml
-       uploads `path: .`, so any .html file in this repo is served live at
-       prayersealed.org. A comment cannot be rendered by a browser.
-
-       To use it: paste the markup below in place of the announcement above,
-       replace PASTE_APP_STORE_URL_HERE and PASTE_GOOGLE_PLAY_URL_HERE with the
-       real store links, and drop any store whose app is not released yet
-       (adjust "iPhone or Android" to match). The `app-actions` rule it needs
-       lands with PR #10; if that PR is not merged first, add
-       .app-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
-       to styles.css. Also update the meta description on this page and on
-       apps.html, and the status chip in apps.html, per PR #10.
-
-  <section class="announce" aria-labelledby="announce-title">
-    <h2 id="announce-title">Prayer Sealed is now available</h2>
-    <p>
-      Our private prayer app is out. It is free, and what you write stays
-      between you and God.
-    </p>
-    <p class="app-actions">
-      <a class="button button-primary" href="PASTE_APP_STORE_URL_HERE">Download for iPhone</a>
-      <a class="button button-primary" href="PASTE_GOOGLE_PLAY_URL_HERE">Get it on Android</a>
-    </p>
-    <p class="announce-note">
-      Free for iPhone and Android. United States only, for adults 18 and older.
-    </p>
-    <p class="announce-link"><a href="/apps.html">Learn about our apps</a></p>
-  </section>
-  -->
 <nav class="home-links" aria-label="Explore the ministry"><a class="home-link" href="/apps.html"><strong>Our apps →</strong><span>Private prayer, Scripture, and journaling tools.</span></a><a class="home-link" href="/about.html"><strong>Our ministry →</strong><span>Our purpose and the people behind the work.</span></a><a class="home-link" href="/support.html#donate"><strong>Support the ministry →</strong><span>Help fund development, hosting, and ongoing maintenance.</span></a></nav></div></main>
 <div class="wrap">  <footer>
     <p><a href="mailto:support@prayersealed.org">Contact: support@prayersealed.org</a></p>
