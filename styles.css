@@ -191,10 +191,6 @@ footer a{display:inline-block;min-height:44px;padding-top:.5rem}
 p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 @media(max-width:40rem){
  .wrap{padding:0 min(1rem,5vw)}
- .js .menu-toggle{display:inline-flex}
- .js .site-nav:not(.is-open){display:none}
- .site-nav{flex-direction:column;gap:.25rem}
- .site-nav a{padding:.65rem .85rem}
  .hero{padding:2rem 0}
  .verse{font-size:1.85rem}
  .stand{font-size:1.0625rem}
@@ -275,7 +271,7 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 /* The disclosure now follows the hero directly. Centred, and the hero's own
    bottom padding plus this margin keep comfortable space above it so the
    donation buttons stand on their own. */
-.hero+.florida-disclosure{margin:0 auto 2.5rem}
+.hero+.florida-disclosure{margin:0 auto}
 .florida-disclosure p,.give .florida-disclosure p{max-width:none;margin:0}
 .florida-disclosure p+p,.give .florida-disclosure p+p{margin-top:.55rem}
 
@@ -320,3 +316,100 @@ p,a,h1,h2,h3,dt,dd,li,figcaption{overflow-wrap:anywhere}
 button.button{background:transparent;color:var(--gilt);cursor:pointer}
 .contact .contact-copy-status{min-height:1.6em;margin:0 0 .35rem}
 .contact-mail a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---- Alignment and spacing ----
+   Four things read as imbalance on a wide screen, and none of them is the
+   disclosure's centring: that box and the announcement are both 42rem wide
+   and both already centred. What hugs the left is the header row, the nav and
+   the footer, which sit at the full 62rem .wrap. Plus: the announcement
+   touched the header rule and the disclosure touched the footer rule; the
+   footer's four lines were unevenly spaced because two of them carried a 44px
+   tap box inside the line; and that tap box pushed the gold underline to the
+   bottom of the box instead of under the words. No text changes below. */
+
+/* One token for the air under the header rule and over the footer rule, so
+   the two always match and every page gets the same treatment. */
+:root{--edge-gap:2rem}
+.site-header{margin-bottom:var(--edge-gap)}
+footer{margin-top:var(--edge-gap)}
+
+/* The home page's last block carried a 2.5rem bottom margin that collapsed
+   out of <main> and decided the gap above the footer rule by itself. The
+   token above does that job now; the margin only competed with it. */
+.hero+.florida-disclosure{margin:0 auto}
+
+/* Header: the brand on the left, the menu on the right, one row, centred on
+   each other. .header-row keeps the vertical padding that always set the
+   header's height, and .site-nav gives up the bottom padding it needed back
+   when it was a second row. */
+.site-header>.wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.site-header>.wrap>.header-row{flex:0 1 auto;min-width:0}
+.site-header>.wrap>.site-nav{flex:0 0 auto;padding-bottom:0}
+
+/* The announcement and the seal were 76px apart, which read as two unrelated
+   pages. Half of that reads as one. */
+.announce+.hero{padding-top:1.5rem}
+
+/* Footer: centred text, and the max-width line box centred inside the wrap
+   rather than parked against its left edge. */
+footer{text-align:center}
+footer p{margin-inline:auto}
+
+/* The gold underline belongs under the words. These links carry a 44px tap
+   box, and a border drawn on the bottom of that box lands up to 16px below
+   the text. text-decoration ignores the box and follows the glyphs, so the
+   tap box is untouched and only the line moves. */
+.announce-link a,
+.hero-link a,
+footer a,
+.monthly-manage a,
+.donation-qr figcaption a,
+.contact-mail a{
+  border-bottom:0;padding-bottom:0;
+  text-decoration:underline;
+  text-decoration-color:var(--gilt-dim);
+  text-decoration-thickness:1px;
+  text-underline-offset:.3em;
+}
+.announce-link a:hover,
+.hero-link a:hover,
+footer a:hover,
+.monthly-manage a:hover,
+.donation-qr figcaption a:hover,
+.contact-mail a:hover{text-decoration-color:var(--gilt)}
+
+/* Footer links give the 44px box up, because inside a line of running text it
+   made that line 44px tall and left the footer's four lines unevenly spaced.
+   The 44px comes back as a centred overlay: absolutely positioned, so it is
+   painted -- and therefore hit-tested -- above the lines it reaches into, and
+   it costs the line box nothing. The display stays inline-block, so the link
+   is one unbreakable box: an overlay on a link split across two lines has no
+   single box to centre on, and the tap area collapses. */
+footer a{min-height:0;padding-top:0}
+/* The same overlay serves the one other link that never reached 44px: the
+   donation panel's manage-or-cancel line measured 39px before any of this. */
+footer a,.monthly-manage a{position:relative}
+footer a::after,.monthly-manage a::after{
+  content:"";position:absolute;left:0;right:0;top:50%;
+  height:44px;transform:translateY(-50%);
+}
+
+@media(max-width:44rem){
+  /* Below this the brand and the five links cannot share a row without the
+     nav wrapping, so the phone menu takes over instead. Measured: the brand
+     needs 179px and the nav 412px; with a 24px minimum gap that is 615px of
+     .wrap content, so a 679px viewport once the 2rem gutters are paid. 44rem
+     is the next clean step above that and still leaves 49px of slack at its
+     own widest. */
+  .site-header>.wrap{display:block}
+  .site-header>.wrap>.site-nav{padding-bottom:1rem}
+  .js .menu-toggle{display:inline-flex}
+  .js .site-nav:not(.is-open){display:none}
+  .site-nav{flex-direction:column;gap:.25rem}
+  .site-nav a{padding:.65rem .85rem}
+}
+
+@media(max-width:40rem){
+  :root{--edge-gap:1.25rem}
+  .announce+.hero{padding-top:1rem}
+}
